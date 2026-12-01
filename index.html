@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0000AA">
+  <title>The Thought Drawer</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="wordmark" href="#top" aria-label="The Thought Drawer home">
+        <span>Thought Drawer</span>
+      </a>
+      <time class="today-date" id="today-date"></time>
+    </header>
+
+    <main id="top">
+      <section class="daily-draw" aria-labelledby="draw-heading">
+        <div class="daily-draw-top">
+          <div>
+            <p class="eyebrow">A small daily ritual</p>
+            <h2 id="draw-heading">Today’s draw</h2>
+          </div>
+        </div>
+        <div id="draw-content" aria-live="polite"></div>
+      </section>
+
+      <section class="capture" aria-labelledby="capture-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Before it slips away</p>
+            <h2 id="capture-heading">Add a thought</h2>
+          </div>
+        </div>
+        <form id="idea-form" class="idea-form">
+          <label class="sr-only" for="idea-input">Your thought</label>
+          <textarea id="idea-input" name="thought" rows="2" maxlength="500" placeholder="What’s on your mind?" required></textarea>
+          <button class="button" type="submit">Save thought <span aria-hidden="true">↗</span></button>
+        </form>
+      </section>
+
+      <section class="collection" aria-label="Your thought collection">
+        <div class="list-column" aria-labelledby="pending-heading">
+          <div class="list-heading">
+            <h2 id="pending-heading">Still on my mind</h2>
+            <span class="count" id="pending-count">0</span>
+          </div>
+          <ul class="thought-list" id="pending-list"></ul>
+        </div>
+        <div class="list-column completed-column" aria-labelledby="done-heading">
+          <div class="list-heading">
+            <h2 id="done-heading">Written about</h2>
+            <span class="count" id="done-count">0</span>
+          </div>
+          <ul class="thought-list" id="done-list"></ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer-note"></footer>
+  </div>
+</body>
+</html>

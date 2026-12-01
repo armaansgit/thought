@@ -60,6 +60,14 @@
     }
 
     const { draw, idea } = selected;
+    if (draw.answered && draw.answer === "later") {
+      host.innerHTML = `
+        <div class="draw-result">
+          <p class="draw-status">Tucked away for today. It may return in a future draw.</p>
+        </div>`;
+      return;
+    }
+
     const answer = draw.answer;
     let followup = "";
     if (!draw.answered) {
@@ -71,8 +79,6 @@
         </div>`;
     } else if (answer === "yes") {
       followup = `<p class="draw-status">Lovely. It’s in your written about list.</p>`;
-    } else {
-      followup = `<p class="draw-status">Still in your collection. It’ll be here when you’re ready.</p>`;
     }
 
     host.innerHTML = `

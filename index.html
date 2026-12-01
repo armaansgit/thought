@@ -12,20 +12,14 @@
   <div class="page-shell">
     <header class="topbar">
       <a class="wordmark" href="#top" aria-label="The Thought Drawer home">
-        <span>the thought drawer</span>
+        <span>Thought Drawer</span>
       </a>
       <time class="today-date" id="today-date"></time>
     </header>
 
     <main id="top">
-      <section class="intro" aria-labelledby="page-title">
-        <p class="eyebrow">A place for the thoughts that stay</p>
-        <h1 id="page-title">Catch a thought.<br><em>Give it a moment.</em></h1>
-        <p class="intro-copy">Drop your passing ideas here. Once a day, pick one from the bowl and take it to paper.</p>
-      </section>
-
-      <section class="daily-card" aria-labelledby="draw-heading">
-        <div class="daily-card-top">
+      <section class="daily-draw" aria-labelledby="draw-heading">
+        <div class="daily-draw-top">
           <div>
             <p class="eyebrow">A small daily ritual</p>
             <h2 id="draw-heading">Today’s draw</h2>
@@ -44,7 +38,7 @@
         <form id="idea-form" class="idea-form">
           <label class="sr-only" for="idea-input">Your thought</label>
           <textarea id="idea-input" name="thought" rows="2" maxlength="500" placeholder="What’s on your mind?" required></textarea>
-          <button class="button button-dark" type="submit">Save thought <span aria-hidden="true">↗</span></button>
+          <button class="button" type="submit">Save thought <span aria-hidden="true">↗</span></button>
         </form>
       </section>
 

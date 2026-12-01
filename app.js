@@ -57,7 +57,7 @@
           <p class="draw-prompt">${pending.length
             ? "Take a breath, then let the bowl choose a thought for you."
             : "Add a thought to your collection, then come back to draw one."}</p>
-          <button class="button button-dark" id="draw-button" type="button" ${pending.length ? "" : "disabled"}>Draw a thought <span aria-hidden="true">↗</span></button>
+          <button class="button" id="draw-button" type="button" ${pending.length ? "" : "disabled"}>Draw a thought <span aria-hidden="true">↗</span></button>
         </div>`;
       const button = $("#draw-button");
       button.addEventListener("click", drawThought);
@@ -71,8 +71,8 @@
       followup = `
         <p class="draw-question">Did you write about it on paper?</p>
         <div class="draw-actions">
-          <button class="button button-dark" id="wrote-button" type="button">Yes, I did <span aria-hidden="true">↗</span></button>
-          <button class="button button-outline" id="later-button" type="button">Not yet</button>
+          <button class="button" id="wrote-button" type="button">Yes, I did <span aria-hidden="true">↗</span></button>
+          <button class="button secondary" id="later-button" type="button">Not yet</button>
         </div>`;
     } else if (answer === "yes") {
       followup = `<p class="draw-status">Lovely. It’s in your written about list.</p>`;

@@ -28,9 +28,16 @@ body {
 }
 button, textarea { font: inherit; }
 button { cursor: pointer; }
-.page-shell { width: min(100% - 56px, 1080px); margin: 0 auto; }
+.page-shell {
+  display: flex;
+  flex-direction: column;
+  width: min(100% - 56px, 1080px);
+  min-height: 100vh;
+  margin: 0 auto;
+}
 .topbar {
   height: 74px;
+  flex: 0 0 74px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -42,7 +49,15 @@ button { cursor: pointer; }
   letter-spacing: .035em;
 }
 .today-date { color: var(--muted); font-size: 13px; }
-main { max-width: 860px; margin: 0 auto; }
+main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+}
 .eyebrow {
   margin: 0 0 16px;
   color: var(--accent);
@@ -105,17 +120,6 @@ textarea:focus-visible { outline: 0; border-bottom-color: var(--accent); }
   line-height: 1.7;
 }
 .idea-form textarea::placeholder { color: rgba(194, 199, 237, .72); }
-.collection { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; padding: 3px 0 70px; }
-.list-heading { display: flex; align-items: baseline; justify-content: flex-start; gap: 14px; padding-bottom: 17px; }
-.list-heading h2 { margin: 0; color: var(--ink); font-size: 14px; font-weight: 400; letter-spacing: .035em; }
-.count { color: var(--accent); font-size: 12px; }
-.thought-list { margin: 0; padding: 0; list-style: none; }
-.thought-item { padding: 12px 0 14px; }
-.thought-text { margin: 0 0 9px; color: var(--ink); font-size: 14px; line-height: 1.8; overflow-wrap: anywhere; }
-.idea-date { margin: 0; color: var(--muted); font-size: 11px; letter-spacing: .035em; }
-.empty-list { padding: 12px 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
-.completed-column .thought-text { color: var(--muted); }
-.completed-column .thought-text::before { content: "✓ "; color: var(--accent); }
 .footer-note { padding: 0 0 27px; color: var(--muted); font-size: 12px; text-align: right; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
@@ -128,7 +132,7 @@ textarea:focus-visible { outline: 0; border-bottom-color: var(--accent); }
   .draw-empty { align-items: start; flex-direction: column; gap: 13px; }
   .idea-form { align-items: start; flex-direction: column; gap: 14px; }
   .idea-form textarea { width: 100%; }
-  .collection { grid-template-columns: 1fr; gap: 35px; padding-bottom: 55px; }
+  .page-shell { min-height: 100svh; }
 }
 
 @media (prefers-reduced-motion: reduce) {

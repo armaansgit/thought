@@ -28,11 +28,6 @@
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   }
 
-  function dateLabel(value) {
-    const date = new Date(`${value}T12:00:00`);
-    return new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" }).format(date);
-  }
-
   function escapeHTML(value) {
     return String(value).replace(/[&<>"']/g, (char) => ({
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
@@ -112,26 +107,8 @@
     render();
   }
 
-  function renderList(selector, ideas, emptyMessage, completed = false) {
-    const list = $(selector);
-    if (!ideas.length) {
-      list.innerHTML = `<li class="empty-list">${emptyMessage}</li>`;
-      return;
-    }
-    list.innerHTML = ideas.map((idea) => {
-      const date = completed && idea.completedAt ? `Written about ${dateLabel(idea.completedAt)}` : `Added ${dateLabel(idea.createdAt)}`;
-      return `<li class="thought-item"><p class="thought-text">${escapeHTML(idea.text)}</p><p class="idea-date">${date}</p></li>`;
-    }).join("");
-  }
-
   function render() {
-    const pending = state.ideas.filter((idea) => idea.status === "pending").sort((a, b) => b.createdAt.localeCompare(a.createdAt));
-    const done = state.ideas.filter((idea) => idea.status === "done").sort((a, b) => (b.completedAt || "").localeCompare(a.completedAt || ""));
-    $("#pending-count").textContent = pending.length;
-    $("#done-count").textContent = done.length;
     renderDraw();
-    renderList("#pending-list", pending, "Your saved thoughts will appear here.");
-    renderList("#done-list", done, "Thoughts you write about will find a home here.", true);
   }
 
   $("#today-date").textContent = new Intl.DateTimeFormat(undefined, {

@@ -28,6 +28,13 @@
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   }
 
+  function dateLabel(value) {
+    const date = new Date(`${value}T12:00:00`);
+    return new Intl.DateTimeFormat(undefined, {
+      month: "short", day: "numeric", year: "numeric"
+    }).format(date);
+  }
+
   function escapeHTML(value) {
     return String(value).replace(/[&<>"']/g, (char) => ({
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
@@ -113,8 +120,27 @@
     render();
   }
 
+  function renderDoneList() {
+    const done = state.ideas
+      .filter((idea) => idea.status === "done")
+      .sort((a, b) => (b.completedAt || "").localeCompare(a.completedAt || ""));
+    const list = $("#done-list");
+
+    if (!done.length) {
+      list.innerHTML = `<li class="empty-list">Nothing here yet.</li>`;
+      return;
+    }
+
+    list.innerHTML = done.map((idea) => `
+      <li class="completed-item">
+        <p class="completed-thought">${escapeHTML(idea.text)}</p>
+        <p class="completed-date">Done ${dateLabel(idea.completedAt || idea.createdAt)}</p>
+      </li>`).join("");
+  }
+
   function render() {
     renderDraw();
+    renderDoneList();
   }
 
   $("#today-date").textContent = new Intl.DateTimeFormat(undefined, {
